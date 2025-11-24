@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PiusZone Accessories</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        header {
+            background: black;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: blue;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav button {
+            background: white;
+            color: red;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        nav button:hover {
+            background: cyan;
+            color: white;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)));
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .product button {
+            background: #2563eb;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 30px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PiusZone Computer Accessories</h1>
+    <p>Your One Stop Tech Accessories Store</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">HOME</button>
+    <button onclick="showPage('products')">PRODUCTS</button>
+    <button onclick="showPage('contact')">CONTACT</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <h2>Welcome to PiusZone</h2>
+    <p>We provide the best quality computer accessories at affordable prices.</p>
+    <ul>
+        <li>Keyboards</li>
+        <li>Mouse</li>
+        <li>Headphones</li>
+        <li>Laptop Chargers</li>
+        <li>Flash Drives</li>
+    </ul>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="section">
+    <h2>Our Products</h2>
+
+    <div class="product-grid">
+        <div class="product">
+            <h3>Gaming Mouse</h3>
+            <p>Price: Shs15,000</p>
+            <button onclick="buyProduct('Gaming Mouse')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <h3>Mechanical Keyboard</h3>
+            <p>Price: Shs40,000</p>
+            <button onclick="buyProduct('Mechanical Keyboard')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <h3>Wireless Headset</h3>
+            <p>Price: Shs30,000</p>
+            <button onclick="buyProduct('Wireless Headset')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <h3>Laptop Charger</h3>
+            <p>Price: Shs20,000</p>
+            <button onclick="buyProduct('Laptop Charger')">Buy Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Location: Kampala, Uganda</p>
+    <p>Email: imaretdavispius10@gmail.com</p>
+    <p>Phone: +256 758 133156</p>
+
+    <h3>Send Us a Message</h3>
+    <form onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <button class="submit-btn">Send Message</button>
+    </form>
+</div>
+
+<footer>
+    <p>© 2025 PiusZone Accessories | All Rights Reserved</p>
+</footer>
+
+<script>
+    function showPage(page) {
+        let sections = document.querySelectorAll(".section");
+        sections.forEach(section => section.classList.remove("active"));
+
+        document.getElementById(page).classList.add("active");
+    }
+
+    function buyProduct(product) {
+        alert("Thank you for choosing: " + product + ". Redirecting to checkout...");
+        window.location.href = "https://www.example.com"; 
+    }
+
+    function sendMessage(event) {
+        event.preventDefault();
+        alert("Thank you for contacting TechZone! We will reply soon.");
+    }
+</script>
+
+</body>
+</html>
